@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="OOP_KP_2.vcxproj" Id="2a19738e-ebcf-46db-a58e-2e96133e8ddf">
+    <BuildType Solution="Debug|x64" Project="Release" />
+  </Project>
+</Solution>

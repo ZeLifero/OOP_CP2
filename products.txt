@@ -1,0 +1,2 @@
+1 Laptop 1260 10
+2 Computer 2000 5
