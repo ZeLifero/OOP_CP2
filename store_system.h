@@ -590,6 +590,7 @@ namespace Store
             pause();
         }
 
+
         void reportsMenu()
         {
             while (true)
@@ -598,7 +599,9 @@ namespace Store
 
                 cout << "1. Сводный отчёт\n";
                 cout << "2. История продаж\n";
-                cout << "3. Экспорт отчёта в файл\n";
+                cout << "3. Экспорт сводного отчёта в файл\n";
+                cout << "4. Отчёт о продажах за период\n";
+                cout << "5. Экспорт отчёта за период в файл\n";
                 cout << "0. Назад\n";
 
                 int choice = readInt("\nВыберите действие: ", 0);
@@ -620,12 +623,49 @@ namespace Store
                     }
                     else if (choice == 3)
                     {
-                        string fileName = readLine("Имя файла (например report.txt): ");
+                        string fileName =
+                            readLine("Имя файла (например report.txt): ");
 
                         if (reportService.exportSummary(fileName))
                             cout << "Отчёт сохранён.\n";
                         else
                             cout << "Не удалось создать файл.\n";
+
+                        pause();
+                    }
+                    else if (choice == 4)
+                    {
+                        string startDate =
+                            readLine("Введите начальную дату (ДД.ММ.ГГГГ): ");
+
+                        string endDate =
+                            readLine("Введите конечную дату (ДД.ММ.ГГГГ): ");
+
+                        reportService.printPeriodReport(
+                            startDate, endDate);
+
+                        pause();
+                    }
+                    else if (choice == 5)
+                    {
+                        string startDate =
+                            readLine("Введите начальную дату (ДД.ММ.ГГГГ): ");
+
+                        string endDate =
+                            readLine("Введите конечную дату (ДД.ММ.ГГГГ): ");
+
+                        string fileName =
+                            readLine("Имя файла (например period_report.txt): ");
+
+                        if (reportService.exportPeriodReport(
+                            fileName, startDate, endDate))
+                        {
+                            cout << "Отчёт за период сохранён.\n";
+                        }
+                        else
+                        {
+                            cout << "Не удалось создать файл.\n";
+                        }
 
                         pause();
                     }
@@ -642,6 +682,7 @@ namespace Store
                 }
             }
         }
+
 
         void usersMenu()
         {

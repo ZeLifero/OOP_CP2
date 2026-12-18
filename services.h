@@ -219,12 +219,57 @@ namespace Store
         }
     };
 
+
     class ReportService
     {
     private:
         Repository<Product>& products;
         Repository<Client>& clients;
         Repository<Sale>& sales;
+
+        // Преобразование даты ДД.ММ.ГГГГ в числовой формат ГГГГММДД
+        bool parseDate(const string& date, int& result) const
+        {
+            if (date.length() != 10 ||
+                date[2] != '.' || date[5] != '.')
+                return false;
+
+            for (int i = 0; i < 10; i++)
+            {
+                if (i == 2 || i == 5)
+                    continue;
+
+                if (date[i] < '0' || date[i] > '9')
+                    return false;
+            }
+
+            int day = stoi(date.substr(0, 2));
+            int month = stoi(date.substr(3, 2));
+            int year = stoi(date.substr(6, 4));
+
+            if (year < 1 || month < 1 || month > 12)
+                return false;
+
+            int daysInMonth[] =
+            {
+                31, 28, 31, 30, 31, 30,
+                31, 31, 30, 31, 30, 31
+            };
+
+            bool leapYear =
+                (year % 400 == 0) ||
+                (year % 4 == 0 && year % 100 != 0);
+
+            if (leapYear)
+                daysInMonth[1] = 29;
+
+            if (day < 1 || day > daysInMonth[month - 1])
+                return false;
+
+            result = year * 10000 + month * 100 + day;
+
+            return true;
+        }
 
     public:
         ReportService(Repository<Product>& productRepository,
@@ -235,6 +280,7 @@ namespace Store
             sales(saleRepository)
         {}
 
+        // Общий сводный отчёт
         void printSummary(ostream& out = cout) const
         {
             double totalRevenue = 0;
@@ -260,9 +306,12 @@ namespace Store
             }
 
             out << "\n========== СВОДНЫЙ ОТЧЁТ ==========\n";
-            out << "Позиций товаров в каталоге: " << products.getAll().size() << '\n';
-            out << "Единиц товара на складе: " << totalProducts << '\n';
-            out << "Зарегистрировано клиентов: " << totalClients << '\n';
+            out << "Позиций товаров в каталоге: "
+                << products.getAll().size() << '\n';
+            out << "Единиц товара на складе: "
+                << totalProducts << '\n';
+            out << "Зарегистрировано клиентов: "
+                << totalClients << '\n';
             out << "Завершённых продаж: " << completedSales << '\n';
             out << "Возвращённых продаж: " << returnedSales << '\n';
             out << fixed << setprecision(2);
@@ -270,6 +319,91 @@ namespace Store
             out << "===================================\n";
         }
 
+        // Отчёт о продажах за выбранный период
+        void printPeriodReport(
+            const string& startDate,
+            const string& endDate,
+            ostream& out = cout) const
+        {
+            int startKey, endKey;
+
+            if (!parseDate(startDate, startKey))
+                throw ValidationException(
+                    "Некорректная начальная дата. Используйте ДД.ММ.ГГГГ.");
+
+            if (!parseDate(endDate, endKey))
+                throw ValidationException(
+                    "Некорректная конечная дата. Используйте ДД.ММ.ГГГГ.");
+
+            if (startKey > endKey)
+                throw ValidationException(
+                    "Начальная дата не может быть позже конечной.");
+
+            double totalRevenue = 0;
+            int completedSales = 0;
+            int returnedSales = 0;
+
+            const Sale* maxSale = nullptr;
+
+            for (const auto& sale : sales.getAll())
+            {
+                int saleDateKey;
+
+                if (!parseDate(sale.getDate(), saleDateKey))
+                    continue;
+
+                if (saleDateKey < startKey || saleDateKey > endKey)
+                    continue;
+
+                if (sale.getStatus() == "Возвращена")
+                {
+                    returnedSales++;
+                    continue;
+                }
+
+                completedSales++;
+                totalRevenue += sale.getTotal();
+
+                if (maxSale == nullptr ||
+                    sale.getTotal() > maxSale->getTotal())
+                {
+                    maxSale = &sale;
+                }
+            }
+
+            out << "\n========== ОТЧЁТ ЗА ПЕРИОД ==========\n";
+            out << "Начальная дата: " << startDate << '\n';
+            out << "Конечная дата: " << endDate << '\n';
+
+            out << "\nКоличество завершённых продаж: "
+                << completedSales << '\n';
+
+            out << "Количество возвращённых продаж: "
+                << returnedSales << '\n';
+
+            out << fixed << setprecision(2);
+            out << "Общая выручка: "
+                << totalRevenue << " руб.\n";
+
+            if (maxSale != nullptr)
+            {
+                out << "\nСамая дорогая продажа:\n";
+                out << "Номер продажи: "
+                    << maxSale->getId() << '\n';
+                out << "Дата: "
+                    << maxSale->getDate() << '\n';
+                out << "Стоимость: "
+                    << maxSale->getTotal() << " руб.\n";
+            }
+            else
+            {
+                out << "\nЗавершённых продаж за выбранный период нет.\n";
+            }
+
+            out << "=====================================\n";
+        }
+
+        // Просмотр истории продаж
         void printSales(ostream& out = cout) const
         {
             out << "\n========== СПИСОК ПРОДАЖ ==========\n";
@@ -286,6 +420,7 @@ namespace Store
             out << "===================================\n";
         }
 
+        // Экспорт общего отчёта
         bool exportSummary(const string& fileName) const
         {
             ofstream file(fileName);
@@ -299,6 +434,24 @@ namespace Store
             file.close();
             return true;
         }
+
+        // Экспорт отчёта за выбранный период
+        bool exportPeriodReport(
+            const string& fileName,
+            const string& startDate,
+            const string& endDate) const
+        {
+            ofstream file(fileName);
+
+            if (!file.is_open())
+                return false;
+
+            printPeriodReport(startDate, endDate, file);
+
+            file.close();
+            return true;
+        }
     };
+
 
 }
