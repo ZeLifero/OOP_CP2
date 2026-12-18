@@ -1,2 +1,88 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ClassDiagram /> 
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Store::StoreException">
+    <Position X="10.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::ValidationException">
+    <Position X="9.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::InsufficientStockException">
+    <Position X="12.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Entity">
+    <Position X="15.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EgAAAAAAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAgA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Person">
+    <Position X="10.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAAAAAAAAAAAAAAAAEEAABAAAAEAAAAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Employee">
+    <Position X="10.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAAAAAAAAIAAACAEAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Seller">
+    <Position X="8.75" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Administrator">
+    <Position X="12.75" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Product">
+    <Position X="15.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEDAgIIAAECAAIAKAAAARgBAAEEACDCEKAsAQAAAAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Client">
+    <Position X="18.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAREFAABgAAIEIAAAAAQ=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::Sale">
+    <Position X="20.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAZIAAAAAABAAAAAgAAAAAAEABECAkEAAAQAAAAQ=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Store::UserAccount">
+    <Position X="22.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAABAAAAAAAAABAIAAAAAIAAAAAAAAAAkAA=</HashCode>
+      <FileName>models.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
